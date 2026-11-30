@@ -1,0 +1,69 @@
+<!--meta {"path":"/contact/","nav":"contact","title":"Request pilot access","description":"Request pilot access to SiftLading or ask a question. Tell us about your carriers, lanes and monthly carrier invoice volume."}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Request pilot access</h1>
+    <p class="lede">Tell us about your freight and how you audit it today. We read every request and reply to the work email you provide.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <form class="card" data-contact-form action="{{endpoint}}" method="post" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><span class="error" id="name-error" aria-live="polite"></span></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" aria-live="polite"></span></div>
+        <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required aria-describedby="company-error"><span class="error" id="company-error" aria-live="polite"></span></div>
+        <div class="field"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title" placeholder="e.g. Freight audit manager"></div>
+        <div class="field"><label for="segment">Company type</label>
+          <select id="segment" name="segment">
+            <option value="">Select one</option>
+            <option value="food-beverage">Food or beverage shipper</option>
+            <option value="pharma">Pharmaceutical distributor</option>
+            <option value="other-shipper">Other shipper</option>
+            <option value="3pl">3PL</option>
+            <option value="broker">Freight brokerage</option>
+            <option value="other">Other</option>
+          </select></div>
+        <div class="field"><label for="volume">Carrier invoices per month</label>
+          <select id="volume" name="volume">
+            <option value="">Select a range</option>
+            <option value="lt500">Fewer than 500</option>
+            <option value="500-3000">500 – 3,000</option>
+            <option value="3000-10000">3,000 – 10,000</option>
+            <option value="gt10000">More than 10,000</option>
+          </select></div>
+        <div class="field field-full"><label for="plan">Interested in</label>
+          <select id="plan" name="plan">
+            <option value="">Not sure yet</option>
+            <option value="pilot">Pilot (proposed)</option>
+            <option value="growth">Growth (proposed)</option>
+            <option value="enterprise">Enterprise (proposed)</option>
+            <option value="question">Just a question</option>
+          </select></div>
+        <div class="field field-full"><label for="message">What would you like to audit?</label><textarea id="message" name="message" placeholder="Carriers, modes (reefer / dry van), the accessorials that worry you most, and how you check them today."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field field-full">
+          <label class="check"><input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error"><span>I agree that {{name}} may use these details to respond to my request, as described in the <a href="/privacy/">Privacy Policy</a>.</span></label>
+          <span class="error" id="consent-error" aria-live="polite"></span>
+        </div>
+        <div class="field field-full">
+          <div class="form-status" data-form-status role="status" tabindex="-1"></div>
+          <div><button class="btn btn-primary" type="submit">Send request</button></div>
+        </div>
+      </div>
+    </form>
+
+    <aside>
+      <h2 style="font-size:1.4rem">What happens next</h2>
+      <ol class="next-steps">
+        <li><div><strong>We reply by email</strong> to the work email you entered.</div></li>
+        <li><div><strong>A 30-minute call</strong> about your carriers, lanes, accessorials and current audit process.</div></li>
+        <li><div><strong>Pilot fit.</strong> If it's a fit, we agree a scope, such as a month of invoices from up to three carriers, and put it in writing.</div></li>
+      </ol>
+      <!--if:email--><p style="margin-top:28px">Prefer email? Write to <a href="mailto:{{email}}">{{email}}</a>.</p><!--/if:email-->
+      <p class="muted" style="margin-top:28px;font-size:.92rem">Please don't send invoices or freight documents through this form. We'll arrange a secure way to share files once a pilot is agreed.</p>
+      <p style="margin-top:20px"><a href="/demo/">Not ready to talk? Explore the live demo →</a></p>
+    </aside>
+  </div>
+</section>

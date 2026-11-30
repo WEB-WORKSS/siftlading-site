@@ -1,0 +1,374 @@
+<!--meta {"path":"/","nav":"home","title":"SiftLading: Freight invoice audit and accessorial dispute recovery","description":"SiftLading is building a freight audit platform that checks carrier detention, lumper and fuel surcharge charges against Bills of Lading, gate logs and your rate agreement before you pay, then drafts the dispute packet. Now accepting pilot partners."}-->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill pill-dev">{{stage}}</span>
+      <h1>Check every accessorial <em>before</em> you pay it.</h1>
+      <p class="lede">SiftLading reads your Bills of Lading, lumper receipts and dock gate logs, checks each detention, lumper and fuel surcharge charge against your carrier rate agreement, and drafts the dispute packet when a charge doesn't hold up.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact/">Request pilot access <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/demo/">Explore the live demo</a>
+      </div>
+      <p class="hero-note">Built for mid-market food, beverage and pharmaceutical shippers, and the 3PLs that audit freight for them.</p>
+    </div>
+    <div class="hero-visual" aria-label="Product concept: a scanned Bill of Lading and the detention variance SiftLading calculates from it, using demo data">
+      <div class="scan" aria-hidden="true">
+        <div class="scan-title"><span>BILL OF LADING</span><span>DEMO-B101</span></div>
+        <div class="scan-row"><span>Consignee</span><span>Northfield Yard · DC-03</span></div>
+        <div class="scan-row"><span>Appt.</span><span>08:00</span></div>
+        <div class="scan-row"><span>In</span><span class="hl"><span class="scan-hand">0802</span></span></div>
+        <div class="scan-row"><span>Out</span><span class="hl"><span class="scan-hand">1041 · JR</span></span></div>
+        <div class="scan-row"><span>Pallets</span><span>22 · reefer 34°F</span></div>
+        <div class="scan-stamp">RECEIVED</div>
+      </div>
+      <div class="variance-card">
+        <div class="vc-head"><strong>DEMO-INV-2041 · Detention</strong><span class="tag tag-sample">Demo data</span></div>
+        <div class="vc-body">
+          <div class="vc-line"><span>Billed by carrier</span><span class="vc-amt strike">$262.50</span><small>3.5 h × $75.00/h</small></div>
+          <div class="vc-line"><span>Dwell from gate log</span><span class="vc-amt">2 h 39 m</span><small>08:02 in → 10:41 out · matches BOL notation</small></div>
+          <div class="vc-line"><span>Contract free time</span><span class="vc-amt">2 h 00 m</span><small>Rate agreement §4.2 · 15-min increments</small></div>
+          <div class="vc-line"><span>Payable detention</span><span class="vc-amt">$56.25</span><small>0.75 h × $75.00/h</small></div>
+        </div>
+        <div class="vc-total"><span>Variance flagged</span><span>$206.25</span></div>
+        <div class="vc-foot"><span class="flag flag-over">Dispute recommended</span><span>Awaiting approver</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="audience" aria-label="Who SiftLading is built for">
+  <div class="container audience-inner">
+    <span class="audience-label">Built for</span>
+    <ul>
+      <li>Food &amp; beverage shippers</li>
+      <li>Pharmaceutical distributors</li>
+      <li>Refrigerated &amp; dry-van freight</li>
+      <li>3PLs &amp; freight brokerages</li>
+      <li>Freight audit &amp; AP teams</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container grid grid-4">
+    <div class="highlight reveal"><span class="num">01 · Read</span><h3>Reads the paperwork as it arrives</h3><p>Scanned BOLs, proof-of-delivery slips and lumper receipts, including handwritten in/out times and dock stamps.</p></div>
+    <div class="highlight reveal"><span class="num">02 · Rule</span><h3>Uses your contract's own terms</h3><p>Free time, detention rates, fuel surcharge tables and lane-level accessorial caps from your carrier agreements.</p></div>
+    <div class="highlight reveal"><span class="num">03 · Show</span><h3>Shows the math on every flag</h3><p>Each variance links to the clause, the timestamp and the document it came from.</p></div>
+    <div class="highlight reveal"><span class="num">04 · Approve</span><h3>People approve every dispute</h3><p>Nothing is disputed or paid without a named approver on your team.</p></div>
+  </div>
+</section>
+
+<section class="section section-ink" id="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Accessorial charges get paid on trust because checking them takes too long.</h2>
+      <p>A detention line on a carrier invoice is only as accurate as the timestamps behind it. Those timestamps sit on a scanned BOL, a gate system and a lumper receipt, and the rule that prices them sits in a contract PDF. Nobody has time to put them side by side for every load.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-value">$3.6<span>B</span></div>
+        <p>in direct expenses, plus $11.5 billion in lost productivity, from truck driver detention in 2023.</p>
+        <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" rel="noopener">Source: ATRI, Sept 2024 ↗</a>
+      </div>
+      <div class="stat">
+        <div class="stat-value">56.2<span>%</span></div>
+        <p>detention frequency reported by refrigerated trailer drivers, the freight that food and pharma shippers move most.</p>
+        <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" rel="noopener">Source: ATRI, Sept 2024 ↗</a>
+      </div>
+      <div class="stat">
+        <div class="stat-value">&lt;50<span>%</span></div>
+        <p>of detention invoices get paid, even though 94.5% of fleets charge detention fees. These charges are routinely contested, and evidence decides them.</p>
+        <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" rel="noopener">Source: ATRI, Sept 2024 ↗</a>
+      </div>
+    </div>
+    <p class="stat-note">These figures come from the American Transportation Research Institute's 2024 detention research and describe the U.S. trucking industry. They are not SiftLading results.</p>
+
+    <div class="problem-cols">
+      <div><h3>Why current workflows fail</h3><p>Invoices arrive in carrier portals and email, while BOLs are scans, gate times live in a yard system, and rate agreements are PDFs. The evidence is never in one place.</p></div>
+      <div><h3>What it costs</h3><p>Overbilled detention, duplicate lumper fees and the wrong fuel bracket get approved by default. The loss is small per load but repeats across every lane, every week.</p></div>
+      <div><h3>Why it doesn't scale</h3><p>Checking one invoice means opening three or four documents and a contract. Teams handling hundreds a week end up checking only the largest ones.</p></div>
+      <div><h3>How SiftLading fixes it</h3><p>Every invoice is checked against its own documents and contract terms automatically. Your team reviews only the charges that don't reconcile.</p></div>
+    </div>
+
+    <div class="versus">
+      <div class="versus-today">
+        <h3>Today</h3>
+        <ul>
+          <li>Accessorials approved because disputing them takes too long</li>
+          <li>Timestamps re-typed from scans into spreadsheets</li>
+          <li>Contract terms remembered, not applied</li>
+          <li>Disputes assembled by hand from email attachments</li>
+          <li>No view of which carrier or facility drives overbilling</li>
+        </ul>
+      </div>
+      <div class="versus-with">
+        <h3>With SiftLading</h3>
+        <ul>
+          <li>Every accessorial checked before the payment run</li>
+          <li>Timestamps extracted from scans and matched to gate logs</li>
+          <li>Each carrier's own free time, rates and caps applied</li>
+          <li>Dispute packet drafted with the evidence attached</li>
+          <li>Overcharge patterns by carrier, lane and facility (roadmap)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Platform</span>
+      <h2>Five capabilities, one audit trail.</h2>
+      <p>SiftLading is in development. Each capability is labelled with its real status. The visuals are product concepts that use sample data.</p>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Step 1 · Ingest</span></div>
+        <h3>Multi-format freight document ingestion</h3>
+        <p>Pulls line items, handwritten dock notations, arrival and departure times and stamp signatures from scanned Bills of Lading, proof-of-delivery slips and lumper receipts.</p>
+        <p class="benefit">No more re-keying times from a phone photo of a BOL. Each extracted field shows where it came from.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>DEMO-B101 · extraction</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body doc-split">
+          <div class="doc-mini" aria-hidden="true">BILL OF LADING<br>Shipper: Demo Foods Co.<br>Consignee: Northfield Yard<br>In: <span class="hl"><span class="scan-hand">0802</span></span><br>Out: <span class="hl"><span class="scan-hand">1041 · JR</span></span><br>Seal: DEMO-S-88213</div>
+          <dl class="kv">
+            <dt>arrival</dt><dd>08:02<span class="conf">0.97</span></dd>
+            <dt>departure</dt><dd>10:41<span class="conf">0.94</span></dd>
+            <dt>initials</dt><dd>JR<span class="conf conf-low">0.71</span></dd>
+            <dt>pallets</dt><dd>22<span class="conf">0.99</span></dd>
+            <dt>stamp</dt><dd>RECEIVED<span class="conf">0.92</span></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Step 2 · Rules</span></div>
+        <h3>Contract and tariff rule engine</h3>
+        <p>Parses master carrier rate agreements into rules: detention free time and hourly rates, fuel surcharge tables, and lane-specific accessorial caps. A person confirms each rule before it is used.</p>
+        <p class="benefit">The terms you negotiated are applied to every invoice, not only the ones someone remembers to check.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Sample Carrier A · rate agreement</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body">
+          <table class="rule-table">
+            <thead><tr><th>Rule</th><th>Value</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Detention free time</td><td class="mono">2 h 00 m</td><td class="clause">§4.2</td></tr>
+              <tr><td>Detention rate</td><td class="mono">$75.00 / h · 15-min</td><td class="clause">§4.2</td></tr>
+              <tr><td>Missed appointment</td><td class="mono">&gt;30 min late → none</td><td class="clause">§4.4</td></tr>
+              <tr><td>Fuel surcharge</td><td class="mono">DOE table · $/mi</td><td class="clause">Sched. B</td></tr>
+              <tr><td>Lumper</td><td class="mono">Pass-through w/ receipt</td><td class="clause">§5.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Step 3 · Detect</span></div>
+        <h3>Automated discrepancy detection</h3>
+        <p>Cross-references every invoice charge against dock check-in times, BOL notations, lumper receipts and temperature-excursion logs, then isolates charges that don't reconcile.</p>
+        <p class="benefit">Variances are calculated by deterministic rules, so the same evidence always gives the same answer.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Detention timeline · DEMO-INV-2041</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body">
+          <div class="timeline">
+            <div class="tl-item"><span>Appointment</span><span class="tl-time">08:00</span></div>
+            <div class="tl-item"><span>Gate in (gate log + BOL)</span><span class="tl-time">08:02</span></div>
+            <div class="tl-item is-free"><span>Free time ends</span><span class="tl-time">10:02</span></div>
+            <div class="tl-item is-billable"><span>Gate out · 39 min over → 0.75 h</span><span class="tl-time">10:41</span></div>
+          </div>
+          <p style="margin:14px 0 0"><span class="flag flag-over">Billed 3.5 h · payable 0.75 h</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Step 4 · Dispute</span></div>
+        <h3>One-click dispute packet builder</h3>
+        <p>Compiles an itemised variance summary, the contract clause and the annotated source documents into a standard packet you can upload to a carrier billing portal.</p>
+        <p class="benefit">A dispute that used to take an afternoon of digging through email is ready for review in minutes.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Dispute packet · DEMO-INV-2041</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body packet">
+          <div class="packet-doc">
+            <h4>Variance summary</h4>
+            <table class="ledger"><tbody>
+              <tr><td>Detention</td><td class="num">$206.25</td></tr>
+              <tr><td>Fuel surcharge</td><td class="num">$51.94</td></tr>
+              <tr><td><strong>Total disputed</strong></td><td class="num"><strong>$258.19</strong></td></tr>
+            </tbody></table>
+          </div>
+          <div class="attach"><div>BOL DEMO-B101 (annotated)</div><div>Gate log Northfield Yard</div><div>Rate agreement §4.2</div><div>Fuel table · Sched. B</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-roadmap">Roadmap</span><span class="feature-step">Step 5 · Learn</span></div>
+        <h3>Carrier billing leakage analytics</h3>
+        <p>Tracks recurring overcharge patterns by carrier, lane and facility so procurement can take facts into quarterly carrier reviews and contract renewals.</p>
+        <p class="benefit">See which facilities cause detention and which carriers bill it incorrectly. They are different problems that need different fixes.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Variance by carrier · demo set</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body bar-chart">
+          <div class="bar-row"><span>Sample Carrier A</span><div class="bar-track"><div class="bar-fill signal" style="width:86%"></div></div><span class="mono">$258.19</span></div>
+          <div class="bar-row"><span>Sample Carrier B</span><div class="bar-track"><div class="bar-fill signal" style="width:100%"></div></div><span class="mono">$300.00</span></div>
+          <div class="bar-row"><span>Sample Carrier C</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="mono">$0.00</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-ghost" href="/product/">See the full platform overview <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From scanned BOL to approved dispute in five steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><h3>Connect</h3><p>Send invoices and documents from your TMS or ERP over a REST API, or upload them directly.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h3>Extract</h3><p>Fields, handwriting and stamps are read from every document and linked to the shipment.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h3>Apply rules</h3><p>The carrier's confirmed contract rules price each accessorial from the evidence.</p></div>
+      <div class="step reveal"><div class="step-num">04</div><h3>Review</h3><p>Your team sees only the variances, with the math and the sources side by side.</p></div>
+      <div class="step reveal"><div class="step-num">05</div><h3>Dispute or approve</h3><p>Approvers send a dispute packet or clear the invoice for payment.</p></div>
+    </div>
+    <p style="margin-top:36px"><a href="/how-it-works/">Walk through the workflow in detail →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Built for teams that pay for, or audit, a lot of truckload freight.</h2>
+    </div>
+    <div class="grid grid-4">
+      <article class="card segment reveal">
+        <span class="who">Food &amp; beverage shippers</span>
+        <dl><dt>The problem</dt><dd>Reefer loads at busy DCs build up detention and lumper charges that nobody checks.</dd><dt>The benefit</dt><dd>Every accessorial is checked before the payment run.</dd></dl>
+        <a class="more" href="/solutions/#food-beverage">Food &amp; beverage →</a>
+      </article>
+      <article class="card segment reveal">
+        <span class="who">Pharmaceutical distributors</span>
+        <dl><dt>The problem</dt><dd>Temperature-controlled charges and delays need evidence on file.</dd><dt>The benefit</dt><dd>Charges are tied to temperature logs and receiving records.</dd></dl>
+        <a class="more" href="/solutions/#pharma">Pharmaceutical →</a>
+      </article>
+      <article class="card segment reveal">
+        <span class="who">3PLs &amp; brokerages</span>
+        <dl><dt>The problem</dt><dd>Hundreds of carrier invoices a week, each with its own contract.</dd><dt>The benefit</dt><dd>Audit every invoice by exception, per client and per carrier.</dd></dl>
+        <a class="more" href="/solutions/#3pl">3PLs &amp; brokers →</a>
+      </article>
+      <article class="card segment reveal">
+        <span class="who">Finance &amp; audit leaders</span>
+        <dl><dt>The problem</dt><dd>Freight leakage you can't measure, and disputes that never get filed.</dd><dt>The benefit</dt><dd>A traceable record of every variance and decision.</dd></dl>
+        <a class="more" href="/solutions/#finance">Finance teams →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Compared with today</span>
+      <h2>How the job gets done now, and how SiftLading is designed to do it.</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="sr-only">Comparison of freight invoice audit methods</caption>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Spreadsheets</th><th scope="col">Manual review</th><th scope="col">Generic AP automation</th><th scope="col" class="us">SiftLading (in development)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reads handwritten BOL times</th><td><span class="no">Re-keyed</span></td><td><span class="part">By eye</span></td><td><span class="no">Usually not</span></td><td class="us"><span class="yes">Extracted, with confidence</span></td></tr>
+          <tr><th scope="row">Applies carrier-specific contract terms</th><td><span class="part">If maintained</span></td><td><span class="part">From memory</span></td><td><span class="no">Rarely</span></td><td class="us"><span class="yes">Confirmed rules per carrier</span></td></tr>
+          <tr><th scope="row">Checks every invoice, not a sample</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="part">Totals only</span></td><td class="us"><span class="yes">Every accessorial</span></td></tr>
+          <tr><th scope="row">Shows the evidence behind each flag</th><td><span class="no">No</span></td><td><span class="part">In someone's inbox</span></td><td><span class="no">No</span></td><td class="us"><span class="yes">Linked to source</span></td></tr>
+          <tr><th scope="row">Produces a dispute packet</th><td><span class="no">Manual</span></td><td><span class="no">Manual</span></td><td><span class="no">No</span></td><td class="us"><span class="yes">Drafted for approval</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How the AI is used</span>
+      <h2>AI reads and explains. Rules calculate. People decide.</h2>
+      <p>Language models are good at reading messy documents and contracts. They are not where your money should be calculated, so SiftLading keeps those jobs separate.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="card">
+        <h3>What the AI does</h3>
+        <ul class="ai-list ai-does">
+          <li>Reads scanned and handwritten freight documents</li>
+          <li>Proposes contract rules from rate agreements, for a person to confirm</li>
+          <li>Matches free-text charge descriptions to accessorial types</li>
+          <li>Explains calculated results in plain language, citing sources</li>
+          <li>Drafts dispute justifications for review</li>
+        </ul>
+        <h3 style="margin-top:28px">What it does not do</h3>
+        <ul class="ai-list ai-doesnt">
+          <li>Calculate amounts (deterministic rules do that)</li>
+          <li>Fill in missing timestamps or guess illegible ones</li>
+          <li>Approve payments or send disputes on its own</li>
+          <li>Change confirmed contract terms</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="visual-bar" style="margin:-26px -26px 20px;border-radius:16px 16px 0 0"><span>Explain · DEMO-INV-2044</span><span class="sample-label">Sample data</span></div>
+        <div class="chat">
+          <div class="msg msg-q">Why wasn't detention calculated on this invoice?</div>
+          <div class="msg msg-a">The BOL departure time is illegible and the Northfield Yard gate log has no departure entry for this load. Without a departure time, dwell can't be calculated, so the charge is marked <strong>Needs review</strong> rather than estimated.<span class="cite">Sources: BOL DEMO-B104 (departure field, confidence 0.38) · Gate log DEMO-G-7712</span></div>
+        </div>
+        <p style="margin:20px 0 0"><a href="/demo/?record=DEMO-INV-2044">Try it in the demo →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Safeguards</span>
+      <h2>Designed so every number can be defended.</h2>
+    </div>
+    <div class="principles">
+      <div class="principle"><h3><span>01</span>Traceable to source</h3><p>Every extracted field and every variance links back to the page, clause or log line it came from.</p></div>
+      <div class="principle"><h3><span>02</span>Deterministic math</h3><p>Amounts come from confirmed contract rules applied in code, never from a language model.</p></div>
+      <div class="principle"><h3><span>03</span>Human approval</h3><p>No dispute is sent and no invoice is cleared without a named approver.</p></div>
+      <div class="principle"><h3><span>04</span>No gap-filling</h3><p>Missing or illegible evidence is flagged for review, never estimated.</p></div>
+      <div class="principle"><h3><span>05</span>Customer data isolation</h3><p>Each customer's documents and records are designed to be stored and accessed separately.</p></div>
+      <div class="principle"><h3><span>06</span>Audit trail</h3><p>Rule confirmations, overrides and approvals are designed to be recorded with who and when.</p></div>
+    </div>
+    <p style="margin-top:28px"><a href="/security/">Read how we handle data, and what isn't built yet →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Bring a month of invoices. We'll audit them with you.</h2>
+        <p>We're looking for a small number of pilot partners who ship refrigerated or dry-van truckload freight, or audit it for clients.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-light" href="/contact/">Request pilot access</a>
+      </div>
+    </div>
+  </div>
+</section>

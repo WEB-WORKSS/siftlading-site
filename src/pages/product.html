@@ -1,0 +1,188 @@
+<!--meta {"path":"/product/","nav":"product","title":"Platform overview","description":"The SiftLading platform: freight document extraction, a carrier contract rule engine, discrepancy detection, dispute packet building and billing leakage analytics, each labelled with its development status."}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Platform overview</span>
+    <h1>One place where the invoice, the paperwork and the contract finally meet.</h1>
+    <p class="lede">SiftLading is a freight audit platform in development. It is designed to check carrier accessorial charges against delivery evidence and contracted terms before an invoice is paid. Here is each capability, what it does, and where it stands today.</p>
+    <nav class="anchor-nav" aria-label="On this page">
+      <a href="#ingestion">Document ingestion</a><a href="#rules">Rule engine</a><a href="#detection">Discrepancy detection</a><a href="#disputes">Dispute packets</a><a href="#analytics">Leakage analytics</a><a href="#status">Feature status</a>
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="feature-row" id="ingestion">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Workflow step 1</span></div>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Multi-format freight document ingestion</h2>
+        <p>Freight evidence arrives as a scanned BOL, a driver's phone photo, a POD slip with a dock stamp, or a lumper receipt with a handwritten correction. SiftLading is designed to extract from all of them:</p>
+        <ul>
+          <li>Line items, quantities, seals and reference numbers</li>
+          <li>Handwritten arrival and departure times and initials</li>
+          <li>Stamp text and signature presence</li>
+          <li>Lumper amounts, including corrected or crossed-out values</li>
+        </ul>
+        <p class="benefit">Every extracted field keeps a confidence score and a link to its location on the page. Low-confidence fields go to a person and are never assumed.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Lumper receipt DEMO-L-5520</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body doc-split">
+          <div class="doc-mini" aria-hidden="true">LUMPER RECEIPT<br>Larkspur Cold DC<br>Load: DEMO-B102<br>Pallets: 18<br>Amount: <s>$240.00</s> <span class="hl"><span class="scan-hand">$210.00</span></span><br>Paid: comchek</div>
+          <dl class="kv">
+            <dt>printed</dt><dd>$240.00<span class="conf">0.99</span></dd>
+            <dt>handwritten</dt><dd>$210.00<span class="conf">0.88</span></dd>
+            <dt>correction</dt><dd>Yes, strike-through</dd>
+            <dt>used value</dt><dd>$210.00 (flag for review)</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature-row" id="rules">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Workflow step 2</span></div>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Contract and tariff rule engine</h2>
+        <p>Rate agreements are long, inconsistent and rarely kept next to the invoice. SiftLading is designed to read a master carrier agreement and propose structured rules:</p>
+        <ul>
+          <li>Detention free time, hourly rate and billing increment</li>
+          <li>Missed-appointment and late-arrival exclusions</li>
+          <li>Fuel surcharge tables keyed to the published diesel average</li>
+          <li>Lane- and facility-specific accessorial caps</li>
+          <li>Lumper pass-through and receipt requirements</li>
+        </ul>
+        <p class="benefit">Proposed rules are confirmed by a person before they are used. Each rule keeps its clause reference, so a dispute can cite it directly.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Rule proposal · Sample Carrier B</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body">
+          <table class="rule-table">
+            <thead><tr><th>Proposed rule</th><th>Clause</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td>Free time 2 h; $60.00/h after; 15-min increments</td><td class="clause">§3.1</td><td><span class="flag flag-ok">Confirmed</span></td></tr>
+              <tr><td>No detention if carrier &gt;30 min late to appt.</td><td class="clause">§3.3</td><td><span class="flag flag-ok">Confirmed</span></td></tr>
+              <tr><td>Driver assist not billable when lumper used</td><td class="clause">§5.4</td><td><span class="flag flag-ok">Confirmed</span></td></tr>
+              <tr><td>Layover $250.00 per day after 24 h detained</td><td class="clause">§3.6</td><td><span class="flag flag-review">Awaiting review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature-row" id="detection">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Workflow step 3</span></div>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Automated discrepancy detection</h2>
+        <p>Each invoice line is matched to its shipment, its evidence and the carrier's confirmed rules. SiftLading then works out what the contract says is payable:</p>
+        <ul>
+          <li>Detention: dwell from gate log and BOL, minus free time, in contract increments</li>
+          <li>Fuel surcharge: the correct table bracket for the invoice week and miles</li>
+          <li>Lumper: receipt amount versus billed amount, and duplicates such as driver assist</li>
+          <li>Temperature-controlled loads: charges checked against excursion logs</li>
+        </ul>
+        <p class="benefit">Results are one of three states: <span class="flag flag-ok">Reconciled</span> <span class="flag flag-over">Variance</span> <span class="flag flag-review">Needs review</span>. "Needs review" means evidence is missing, not that anything was estimated.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Review queue</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body">
+          <table class="ledger">
+            <thead><tr><th>Invoice</th><th>Carrier</th><th class="num">Variance</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">DEMO-INV-2041</td><td>Sample Carrier A</td><td class="num">$258.19</td><td><span class="flag flag-over">Variance</span></td></tr>
+              <tr><td class="mono">DEMO-INV-2042</td><td>Sample Carrier B</td><td class="num">$150.00</td><td><span class="flag flag-over">Variance</span></td></tr>
+              <tr><td class="mono">DEMO-INV-2043</td><td>Sample Carrier A</td><td class="num">$0.00</td><td><span class="flag flag-ok">Reconciled</span></td></tr>
+              <tr><td class="mono">DEMO-INV-2044</td><td>Sample Carrier C</td><td class="num">n/a</td><td><span class="flag flag-review">Needs review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature-row" id="disputes">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-dev">In development</span><span class="feature-step">Workflow step 4</span></div>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">One-click dispute packet builder</h2>
+        <p>When an approver marks charges for dispute, SiftLading assembles a packet:</p>
+        <ul>
+          <li>An itemised variance summary showing billed, payable and difference</li>
+          <li>The contract clause behind each calculation</li>
+          <li>Source documents with the relevant fields highlighted</li>
+          <li>A short written justification drafted for the approver to edit</li>
+        </ul>
+        <p class="benefit">The packet is laid out for upload to carrier billing portals or attachment to an email. Your team sends it; SiftLading never contacts carriers on its own.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Packet preview · DEMO-INV-2042</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body packet">
+          <div class="packet-doc">
+            <h4>Disputed charges</h4>
+            <table class="ledger"><tbody>
+              <tr><td>Detention (late arrival, §3.3)</td><td class="num">$120.00</td></tr>
+              <tr><td>Lumper (receipt $210.00)</td><td class="num">$30.00</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>$150.00</strong></td></tr>
+            </tbody></table>
+          </div>
+          <div class="attach"><div>Gate log, 13:47 arrival</div><div>Appointment, 11:00</div><div>Lumper receipt DEMO-L-5520</div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature-row" id="analytics">
+      <div class="feature-copy">
+        <div class="feature-meta"><span class="tag tag-roadmap">Roadmap</span><span class="feature-step">After the pilot</span></div>
+        <h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Carrier billing leakage analytics</h2>
+        <p>Once enough invoices have been audited, patterns show up. The planned analytics group variances by carrier, lane, facility and charge type, and track dispute outcomes over time.</p>
+        <ul>
+          <li>Which carriers bill outside their contract most often</li>
+          <li>Which of your own facilities cause the most detention</li>
+          <li>Dispute win rate by charge type</li>
+          <li>Exports to support quarterly business reviews</li>
+        </ul>
+        <p class="benefit">This turns one-off disputes into negotiating evidence. It is on the roadmap and not part of the initial pilot.</p>
+      </div>
+      <div class="visual">
+        <div class="visual-bar"><span>Variance by charge type · demo set</span><span class="sample-label">Sample data</span></div>
+        <div class="visual-body bar-chart">
+          <div class="bar-row"><span>Detention</span><div class="bar-track"><div class="bar-fill signal" style="width:100%"></div></div><span class="mono">$326.25</span></div>
+          <div class="bar-row"><span>Driver assist</span><div class="bar-track"><div class="bar-fill signal" style="width:46%"></div></div><span class="mono">$150.00</span></div>
+          <div class="bar-row"><span>Fuel surcharge</span><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><span class="mono">$51.94</span></div>
+          <div class="bar-row"><span>Lumper</span><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><span class="mono">$30.00</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt" id="status">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Feature status</span>
+      <h2>What exists today, and what doesn't yet.</h2>
+      <p>SiftLading is building its initial product. Nothing below is available to customers yet. What you can use today is this website and the <a href="/demo/">browser demo</a>, which runs on sample data.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare status-table" style="min-width:600px">
+        <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Interactive product demo</td><td><span class="tag tag-live">Available now</span></td><td>Runs in your browser on fictional sample records. No AI or AWS calls.</td></tr>
+          <tr><td>Document ingestion</td><td><span class="tag tag-dev">In development</span></td><td>BOL, POD and lumper receipts first.</td></tr>
+          <tr><td>Contract &amp; tariff rule engine</td><td><span class="tag tag-dev">In development</span></td><td>Detention, fuel surcharge and lumper rules first.</td></tr>
+          <tr><td>Discrepancy detection</td><td><span class="tag tag-dev">In development</span></td><td>Truckload detention, fuel and lumper.</td></tr>
+          <tr><td>Dispute packet builder</td><td><span class="tag tag-dev">In development</span></td><td>PDF packet for portal upload.</td></tr>
+          <tr><td>TMS / ERP REST API</td><td><span class="tag tag-dev">In development</span></td><td>Document and invoice ingestion endpoints.</td></tr>
+          <tr><td>Billing leakage analytics</td><td><span class="tag tag-roadmap">Roadmap</span></td><td>Planned after the pilot.</td></tr>
+          <tr><td>Intermodal demurrage &amp; per diem</td><td><span class="tag tag-roadmap">Roadmap</span></td><td>Planned after truckload.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>See the workflow on sample invoices.</h2><p>The demo walks through five fictional invoices, from extraction to a printable dispute packet.</p></div>
+      <div class="btn-row"><a class="btn btn-light" href="/demo/">Open the live demo</a></div>
+    </div>
+  </div>
+</section>

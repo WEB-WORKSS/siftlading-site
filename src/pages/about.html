@@ -1,0 +1,61 @@
+<!--meta {"path":"/about/","nav":"about","title":"About","description":"SiftLading is a privately held B2B software company founded in 2026, building an AI-assisted freight audit and accessorial dispute platform for shippers and 3PLs."}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">About {{name}}</span>
+    <h1>We think the paperwork should be able to defend the payment.</h1>
+    <p class="lede">{{name}} is a B2B software company founded in {{year}}. We're building a freight audit platform that checks carrier accessorial charges against delivery evidence and contracted terms before invoices are paid.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="gap:56px">
+    <div>
+      <span class="eyebrow">Our story</span>
+      <h2>Where the idea came from</h2>
+      <p>Detention, lumper and fuel surcharge charges are small line items that add up. The evidence needed to check them almost always exists: a time written on a BOL, an entry in a gate log, a lumper receipt, a clause in a rate agreement. It is spread across scans, portals and PDFs, so it rarely gets used.</p>
+      <p>Document extraction and language models can now read that paperwork reliably enough to be useful. We started {{name}} to put it to work for the finance and logistics teams who pay for freight, with the rules and the final decision kept firmly in human hands.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Mission</span>
+      <h2>What we're working toward</h2>
+      <p>Help logistics finance teams pay exactly what their contracts say, and nothing more, without manual spreadsheet reconciliation.</p>
+      <h3 style="margin-top:28px">How we work</h3>
+      <ul class="ai-list ai-does">
+        <li>We describe the product as it is, not as it will be</li>
+        <li>Every number we produce can be traced to a source</li>
+        <li>We build alongside pilot partners, not in isolation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Company facts</span><h2>At a glance</h2></div>
+    <dl class="facts">
+      <div><dt>Founded</dt><dd>{{year}}</dd></div>
+      <div><dt>Company type</dt><dd>Privately held</dd></div>
+      <div><dt>Category</dt><dd>B2B SaaS · Freight audit</dd></div>
+      <div><dt>Stage</dt><dd>Building initial product</dd></div>
+      <!--if:legal--><div><dt>Legal entity</dt><dd>{{entity}}</dd></div><!--/if:legal-->
+    </dl>
+  </div>
+</section>
+
+<!--if:team-->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Team</span><h2>The people building {{name}}</h2></div>
+    <div class="team-grid">{{team_cards}}</div>
+  </div>
+</section>
+<!--/if:team-->
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Want to build this with us?</h2><p>We're looking for pilot partners in food, beverage and pharmaceutical shipping, and 3PLs that audit freight.</p></div>
+      <div class="btn-row"><a class="btn btn-light" href="/contact/">Get in touch</a></div>
+    </div>
+  </div>
+</section>

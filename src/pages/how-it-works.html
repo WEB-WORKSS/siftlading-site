@@ -1,0 +1,78 @@
+<!--meta {"path":"/how-it-works/","nav":"how","title":"How it works","description":"How SiftLading is designed to audit a carrier invoice: connect documents, extract evidence, apply confirmed contract rules, review variances, then approve or dispute."}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">How it works</span>
+    <h1>From a carrier invoice to a defensible decision.</h1>
+    <p class="lede">This is the planned end-to-end workflow, followed through one sample invoice: DEMO-INV-2041, a reefer load delivered to Northfield Yard. The amounts match the sample data in the <a href="/demo/?record=DEMO-INV-2041">live demo</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow">
+    <ol class="steps-detail" style="list-style:none;padding:0;margin:0;display:grid;gap:56px">
+      <li class="reveal">
+        <span class="eyebrow">Step 01 · Connect</span>
+        <h2>Invoices and evidence arrive together.</h2>
+        <p>Carrier invoices, BOLs, PODs, lumper receipts and gate-log exports are sent to SiftLading through a REST API from your TMS or ERP, or uploaded directly. Each document is stored as received and linked to a shipment by BOL, PRO or load number.</p>
+        <div class="visual"><div class="visual-bar"><span>Shipment DEMO-B101</span><span class="sample-label">Sample data</span></div>
+          <div class="visual-body"><div class="attach"><div>Invoice DEMO-INV-2041 · Sample Carrier A · 4 lines</div><div>Bill of Lading DEMO-B101 · scanned, 1 page</div><div>Lumper receipt DEMO-L-5512</div><div>Gate log export · Northfield Yard</div></div></div></div>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow">Step 02 · Extract</span>
+        <h2>The evidence is read, including handwriting.</h2>
+        <p>Document extraction pulls tables, key-value fields and handwritten notations. Here the receiving clerk wrote <span class="mono">0802</span> in and <span class="mono">1041</span> out on the BOL, which agrees with the gate log. Every field keeps a confidence score; anything below threshold goes to review.</p>
+        <div class="visual"><div class="visual-bar"><span>Extracted fields</span><span class="sample-label">Sample data</span></div>
+          <div class="visual-body"><dl class="kv"><dt>BOL in</dt><dd>08:02<span class="conf">0.97</span></dd><dt>BOL out</dt><dd>10:41<span class="conf">0.94</span></dd><dt>Gate in</dt><dd>08:02</dd><dt>Gate out</dt><dd>10:41</dd><dt>Appointment</dt><dd>08:00</dd><dt>Lumper</dt><dd>$185.00<span class="conf">0.99</span></dd></dl></div></div>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow">Step 03 · Apply rules</span>
+        <h2>The carrier's own contract prices each charge.</h2>
+        <p>Sample Carrier A's agreement gives 2 hours of free time and charges $75.00 an hour after that, in 15-minute increments (§4.2). Fuel surcharge follows Schedule B: for the invoice week's diesel average the table gives $0.52 per mile. These rules were proposed from the contract and confirmed by a person before use.</p>
+        <div class="visual"><div class="visual-bar"><span>Calculation</span><span class="sample-label">Sample data</span></div>
+          <div class="visual-body"><table class="ledger"><thead><tr><th>Charge</th><th>Rule</th><th class="num">Payable</th></tr></thead><tbody>
+            <tr><td>Detention</td><td>2 h 39 m dwell − 2 h free = 39 m → 0.75 h × $75.00</td><td class="num">$56.25</td></tr>
+            <tr><td>Fuel surcharge</td><td>742 mi × $0.52</td><td class="num">$385.84</td></tr>
+            <tr><td>Lumper</td><td>Pass-through, receipt DEMO-L-5512</td><td class="num">$185.00</td></tr>
+            <tr><td>Linehaul</td><td>Contract lane rate</td><td class="num">$2,180.00</td></tr>
+          </tbody></table></div></div>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow">Step 04 · Review</span>
+        <h2>Your team sees only what doesn't reconcile.</h2>
+        <p>The carrier billed 3.5 hours of detention ($262.50) and fuel at $0.59 per mile ($437.78). Both are flagged with the evidence beside them. Linehaul and lumper reconcile and need no attention. An explanation panel answers questions like "why was this flagged?" by citing the documents.</p>
+        <div class="visual"><div class="visual-bar"><span>Variances · DEMO-INV-2041</span><span class="sample-label">Sample data</span></div>
+          <div class="visual-body"><table class="ledger"><thead><tr><th>Charge</th><th class="num">Billed</th><th class="num">Payable</th><th class="num">Variance</th></tr></thead><tbody>
+            <tr><td>Detention</td><td class="num">$262.50</td><td class="num">$56.25</td><td class="num">$206.25</td></tr>
+            <tr><td>Fuel surcharge</td><td class="num">$437.78</td><td class="num">$385.84</td><td class="num">$51.94</td></tr>
+            <tr><td><strong>Invoice</strong></td><td class="num">$3,065.28</td><td class="num">$2,807.09</td><td class="num"><strong>$258.19</strong></td></tr>
+          </tbody></table></div></div>
+      </li>
+      <li class="reveal">
+        <span class="eyebrow">Step 05 · Dispute or approve</span>
+        <h2>A person decides; the packet is ready.</h2>
+        <p>The approver marks both variances for dispute. SiftLading drafts a packet with the variance summary, the cited clauses and the annotated BOL and gate log. The approver edits the justification if needed and sends it through the carrier's billing portal. The reconciled lines can be cleared for payment.</p>
+        <p><a class="btn btn-primary" href="/demo/?record=DEMO-INV-2041">Run this invoice in the demo <span class="arrow" aria-hidden="true">→</span></a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">At a glance</span><h2>The workflow</h2></div>
+    <div class="arch">
+      <svg viewBox="0 0 1000 170" role="img" aria-labelledby="wf-title">
+        <title id="wf-title">Workflow: Connect, Extract, Apply rules, Review, then Dispute or approve</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b65"/></marker></defs>
+        <g font-size="15" font-weight="600" fill="#14211d" text-anchor="middle">
+          <rect x="10" y="45" width="160" height="80" rx="12" fill="#fffdf8" stroke="#c6bda9"/><text x="90" y="82">Connect</text><text x="90" y="104" font-size="12" font-weight="400" fill="#5f6b65">API · upload</text>
+          <rect x="215" y="45" width="160" height="80" rx="12" fill="#fffdf8" stroke="#c6bda9"/><text x="295" y="82">Extract</text><text x="295" y="104" font-size="12" font-weight="400" fill="#5f6b65">fields · handwriting</text>
+          <rect x="420" y="45" width="160" height="80" rx="12" fill="#dde9e3" stroke="#0e5a4c"/><text x="500" y="82">Apply rules</text><text x="500" y="104" font-size="12" font-weight="400" fill="#33423c">confirmed terms</text>
+          <rect x="625" y="45" width="160" height="80" rx="12" fill="#f8e1d5" stroke="#d9531e"/><text x="705" y="82">Review</text><text x="705" y="104" font-size="12" font-weight="400" fill="#a63a10">variances only</text>
+          <rect x="830" y="45" width="160" height="80" rx="12" fill="#14211d"/><text x="910" y="82" fill="#fff">Decide</text><text x="910" y="104" font-size="12" font-weight="400" fill="#b9c6c0">dispute · approve</text>
+        </g>
+        <g stroke="#5f6b65" stroke-width="1.6" marker-end="url(#ah)"><path d="M172 85H211"/><path d="M377 85H416"/><path d="M582 85H621"/><path d="M787 85H826"/></g>
+      </svg>
+    </div>
+  </div>
+</section>

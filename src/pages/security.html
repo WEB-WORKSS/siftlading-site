@@ -1,0 +1,90 @@
+<!--meta {"path":"/security/","nav":"security","title":"Security and safeguards","description":"How SiftLading is designed to handle freight documents and billing data: data handling, access roles, audit trail, how AI is constrained, and an honest list of what is and isn't built yet."}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Security &amp; safeguards</span>
+    <h1>Your freight data, handled the way an auditor would expect.</h1>
+    <p class="lede">SiftLading is in development, so this page describes how the platform is being designed, and is explicit about what isn't built yet. We hold no security certifications today and don't claim any.</p>
+    <nav class="anchor-nav" aria-label="On this page"><a href="#data">Data handling</a><a href="#access">Access roles</a><a href="#audit">Audit trail</a><a href="#ai">AI constraints</a><a href="#status">Built vs. not built</a></nav>
+  </div>
+</section>
+
+<section class="section" id="data">
+  <div class="container grid grid-2" style="gap:48px">
+    <div>
+      <span class="eyebrow">Data handling</span>
+      <h2>What we store and how</h2>
+      <p>The platform will process carrier invoices, Bills of Lading, proof-of-delivery slips, lumper receipts, gate-log exports, temperature logs and carrier rate agreements. These contain commercial data and some personal data, such as driver names, initials and signatures.</p>
+    </div>
+    <ul class="ai-list ai-does" style="align-self:center">
+      <li>Encryption in transit (TLS) and at rest for stored documents and records</li>
+      <li>Each customer's files and records kept under separate storage prefixes and partition keys, with access scoped per customer</li>
+      <li>Source documents stored unchanged; extractions and decisions reference them</li>
+      <li>Retention periods configurable per customer and enforced by storage lifecycle rules</li>
+      <li>Customer data used only to provide the service to that customer, not to train shared models</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="access">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Access roles</span><h2>Planned roles</h2><p>Separation between the people who configure rules, review variances and approve money is part of the design from the start.</p></div>
+    <div class="grid grid-4">
+      <div class="card"><h3>Admin</h3><p>Manages users, carrier connections, API keys and retention settings.</p></div>
+      <div class="card"><h3>Rules owner</h3><p>Confirms or edits contract rules proposed from rate agreements.</p></div>
+      <div class="card"><h3>Reviewer</h3><p>Works the exception queue, adds notes and recommends actions.</p></div>
+      <div class="card"><h3>Approver</h3><p>Approves disputes and clears invoices for payment. Cannot edit rules.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="audit">
+  <div class="container grid grid-2" style="gap:48px;align-items:center">
+    <div>
+      <span class="eyebrow">Audit trail</span>
+      <h2>Every decision has a who, a when and a why.</h2>
+      <p>The audit trail is designed to record rule confirmations and edits, extraction corrections, variance overrides, dispute approvals and packet exports, each with the user, the time and the evidence involved. Records are append-only, so a later change never erases an earlier one.</p>
+    </div>
+    <div class="visual">
+      <div class="visual-bar"><span>Audit trail · DEMO-INV-2042</span><span class="sample-label">Sample data</span></div>
+      <div class="visual-body"><div class="timeline">
+        <div class="tl-item"><span>Rule §3.3 confirmed · Demo Rules Owner</span><span class="tl-time">Fri 16:20</span></div>
+        <div class="tl-item"><span>Lumper value corrected to $210.00 · Demo Reviewer</span><span class="tl-time">Mon 10:05</span></div>
+        <div class="tl-item"><span>Dispute approved · Demo Approver</span><span class="tl-time">Mon 10:31</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-ink" id="ai">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">AI constraints</span><h2>How the AI is kept in its lane</h2></div>
+    <div class="problem-cols" style="margin:0">
+      <div><h3>No arithmetic by model</h3><p>Billed, payable and variance amounts are calculated in code from confirmed rules. Models never produce a dollar figure that gets used.</p></div>
+      <div><h3>No invented evidence</h3><p>If a timestamp is missing or illegible, the line is marked "Needs review". Nothing is estimated or inferred to fill the gap.</p></div>
+      <div><h3>Proposals, not decisions</h3><p>Rules read from contracts are proposals until a person confirms them. Drafted dispute text is edited and sent by a person.</p></div>
+      <div><h3>Cited answers only</h3><p>Explanations must cite the documents and clauses they rely on; an explanation without sources isn't shown.</p></div>
+    </div>
+    <p style="margin-top:36px;color:#b9c6c0;max-width:760px">The planned design uses Amazon Bedrock for language-model features. AWS states that Bedrock doesn't use prompts or completions to train AWS models or share them with third parties (<a style="color:#8fd0b9" href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html" rel="noopener">AWS documentation ↗</a>). SiftLading will confirm its own configuration before handling customer data.</p>
+  </div>
+</section>
+
+<section class="section" id="status">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Built vs. not built</span><h2>What is and isn't in place today</h2></div>
+    <div class="table-wrap">
+      <table class="compare status-table" style="min-width:640px">
+        <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Public website over HTTPS</td><td><span class="tag tag-live">In place</span></td><td>Contact form collects only what you submit. See the <a href="/privacy/">Privacy Policy</a>.</td></tr>
+          <tr><td>Browser demo</td><td><span class="tag tag-live">In place</span></td><td>Fictional sample data only. Nothing you do in it is sent to us.</td></tr>
+          <tr><td>Encryption, per-customer isolation, retention</td><td><span class="tag tag-dev">In development</span></td><td>Part of the platform build.</td></tr>
+          <tr><td>Role-based access and audit trail</td><td><span class="tag tag-dev">In development</span></td><td>Roles above are the planned design.</td></tr>
+          <tr><td>Single sign-on (SAML / OIDC)</td><td><span class="tag tag-roadmap">Roadmap</span></td><td>Planned for larger customers.</td></tr>
+          <tr><td>SOC 2 or other certification</td><td><span class="tag tag-roadmap">Not started</span></td><td>No certification is held or claimed.</td></tr>
+          <tr><td>HIPAA / GxP</td><td><span class="tag tag-roadmap">Not in scope</span></td><td>SiftLading isn't designed to process patient data or make quality determinations.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:28px">Have a security question or a questionnaire for a pilot? <a href="/contact/">Contact us</a>.</p>
+  </div>
+</section>
