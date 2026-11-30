@@ -405,6 +405,7 @@ p { margin: 0 0 1em; }
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
 .team-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; }
 .team-card img { border-radius: 50%; margin-bottom: 14px; object-fit: cover; }
+.team-card .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 16px; background: var(--teal); color: #fff; font: 700 1.4rem var(--font-display); letter-spacing: .02em; }
 .team-card h3 { margin-bottom: 2px; }
 .team-card p { color: var(--muted); margin-bottom: 10px; }
 

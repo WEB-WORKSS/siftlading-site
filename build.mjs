@@ -65,7 +65,7 @@ function footer() {
     </nav>
     <nav aria-label="Company">
       <h2>Company</h2>
-      <ul><li><a href="/about/">About</a></li><li><a href="/solutions/">Solutions</a></li><li><a href="/technology/">Technology</a></li><li><a href="/security/">Security</a></li></ul>
+      <ul><li><a href="/about/">About</a></li>${cfg.team.length ? '<li><a href="/about/#team">Team</a></li>' : ''}<li><a href="/solutions/">Solutions</a></li><li><a href="/technology/">Technology</a></li><li><a href="/security/">Security</a></li></ul>
     </nav>
     <nav aria-label="Contact and legal">
       <h2>Contact</h2>
@@ -89,6 +89,7 @@ function jsonLd() {
     slogan: cfg.tagline,
   };
   if (cfg.legalName) org.legalName = cfg.legalName;
+  if (cfg.team.length) org.founder = cfg.team.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, ...(p.linkedin ? { sameAs: p.linkedin } : {}) }));
   if (siteUrl) { org.url = siteUrl + '/'; org.logo = siteUrl + '/assets/img/logo.svg'; }
   if (cfg.email) org.email = cfg.email;
   return `<script type="application/ld+json">${JSON.stringify(org)}</script>`;
@@ -96,7 +97,7 @@ function jsonLd() {
 
 function teamCards() {
   return cfg.team.map((p) => `<article class="team-card">
-    ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="96" height="96" loading="lazy">` : ''}
+    ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="96" height="96" loading="lazy">` : `<span class="avatar" aria-hidden="true">${esc(p.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span>`}
     <h3>${esc(p.name)}</h3><p>${esc(p.title)}</p>
     ${p.linkedin ? `<a href="${esc(p.linkedin)}" rel="noopener">LinkedIn profile</a>` : ''}
   </article>`).join('');
