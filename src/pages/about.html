@@ -1,4 +1,4 @@
-<!--meta {"path":"/about/","nav":"about","title":"About","description":"SiftLading is a privately held B2B software company founded in 2026, building an AI-assisted freight audit and accessorial dispute platform for shippers and 3PLs."}-->
+<!--meta {"path":"/about/","nav":"about","title":"About","description":"SiftLading is a privately held B2B software company founded in 2026 by CEO & Founder Ibrahim Adebowale Hamzat, building an AI-assisted freight audit and accessorial dispute platform for shippers and 3PLs."}-->
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">About {{name}}</span>
@@ -6,6 +6,15 @@
     <p class="lede">{{name}} is a B2B software company founded in {{year}}. We're building a freight audit platform that checks carrier accessorial charges against delivery evidence and contracted terms before invoices are paid.</p>
   </div>
 </section>
+
+<!--if:team-->
+<section class="section leadership" id="team">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Leadership</span><h2>Who leads {{name}}</h2></div>
+    {{team_cards}}
+  </div>
+</section>
+<!--/if:team-->
 
 <section class="section">
   <div class="container grid grid-2" style="gap:56px">
@@ -41,15 +50,6 @@
     </dl>
   </div>
 </section>
-
-<!--if:team-->
-<section class="section" id="team">
-  <div class="container">
-    <div class="section-head"><span class="eyebrow">Team</span><h2>The people building {{name}}</h2></div>
-    <div class="team-grid">{{team_cards}}</div>
-  </div>
-</section>
-<!--/if:team-->
 
 <section class="section">
   <div class="container">

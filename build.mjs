@@ -18,6 +18,7 @@ const NAV = [
   ['security', 'Security', '/security/'],
   ['pricing', 'Pricing', '/pricing/'],
   ['about', 'About', '/about/'],
+  ...(cfg.team.length ? [['team', 'Team', '/about/#team']] : []),
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -96,11 +97,34 @@ function jsonLd() {
 }
 
 function teamCards() {
-  return cfg.team.map((p) => `<article class="team-card">
-    ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" width="96" height="96" loading="lazy">` : `<span class="avatar" aria-hidden="true">${esc(p.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span>`}
-    <h3>${esc(p.name)}</h3><p>${esc(p.title)}</p>
-    ${p.linkedin ? `<a href="${esc(p.linkedin)}" rel="noopener">LinkedIn profile</a>` : ''}
+  return cfg.team.map((p) => `<article class="leader-card">
+    ${portrait(p)}
+    <div class="leader-copy">
+      <p class="leader-role">${esc(p.title)}</p>
+      <h3 class="leader-name">${esc(p.name)}</h3>
+      <p class="leader-bio">${esc(firstName(p))} founded ${esc(cfg.name)} in ${cfg.foundingYear} and leads the company${/ceo|chief executive/i.test(p.title) ? ' as Chief Executive Officer' : ''}.</p>
+      <div class="btn-row">
+        ${p.linkedin ? `<a class="btn btn-ghost btn-sm" href="${esc(p.linkedin)}" rel="noopener">LinkedIn profile ↗</a>` : ''}
+        <a class="btn btn-primary btn-sm" href="/contact/">Contact ${esc(cfg.name)}</a>
+      </div>
+    </div>
   </article>`).join('');
+}
+
+const initials = (p) => { const w = p.name.split(/\s+/).filter(Boolean); return ((w[0] || '')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+const firstName = (p) => p.name.split(/\s+/)[0];
+function portrait(p) {
+  return p.photo
+    ? `<div class="leader-portrait"><img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}" width="320" height="320" loading="lazy"></div>`
+    : `<div class="leader-portrait" aria-hidden="true"><span>${esc(initials(p))}</span></div>`;
+}
+
+function founderStrip() {
+  return cfg.team.map((p) => `<a class="founder-strip" href="/about/#team">
+      <span class="founder-mini" aria-hidden="true">${p.photo ? `<img src="${esc(p.photo)}" alt="" width="56" height="56">` : esc(initials(p))}</span>
+      <span class="founder-text"><span class="founder-role">${esc(p.title)}</span><strong>${esc(p.name)}</strong></span>
+      <span class="founder-go" aria-hidden="true">→</span>
+    </a>`).join('');
 }
 
 function applyTokens(html) {
@@ -114,7 +138,8 @@ function applyTokens(html) {
     .replaceAll('{{year}}', String(cfg.foundingYear))
     .replaceAll('{{stage}}', esc(cfg.stage))
     .replaceAll('{{endpoint}}', esc(cfg.contactEndpoint))
-    .replaceAll('{{team_cards}}', teamCards());
+    .replaceAll('{{team_cards}}', teamCards())
+    .replaceAll('{{founder_strip}}', founderStrip());
 }
 
 function page(meta, body) {
