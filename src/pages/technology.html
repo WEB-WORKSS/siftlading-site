@@ -1,9 +1,9 @@
-<!--meta {"path":"/technology/","nav":"technology","title":"Technology and AWS architecture","description":"SiftLading's planned serverless architecture on AWS: Amazon API Gateway, Amazon S3, AWS Lambda, Amazon Textract, Amazon DynamoDB and Amazon Bedrock, with the status of each component."}-->
+<!--meta {"path":"/technology/","nav":"technology","title":"Technology and AWS architecture","description":"Siftlanding's planned serverless architecture on AWS: Amazon API Gateway, Amazon S3, AWS Lambda, Amazon Textract, Amazon DynamoDB and Amazon Bedrock, with the status of each component."}-->
 <section class="page-hero">
   <div class="container">
     <span class="eyebrow">Technology</span>
     <h1>A serverless pipeline designed for messy freight paperwork.</h1>
-    <p class="lede">SiftLading's architecture is planned on AWS. The services below are the proposed design for the product now in development; none of them are deployed in production yet. This website and the browser demo don't call any of them.</p>
+    <p class="lede">Siftlanding's architecture is planned on AWS. The services below are the proposed design for the product now in development; none of them are deployed in production yet. This website and the browser demo don't call any of them.</p>
     <nav class="anchor-nav" aria-label="On this page"><a href="#diagram">Architecture</a><a href="#services">Services &amp; status</a><a href="#flow">Data flow</a><a href="#principles">Design principles</a></nav>
   </div>
 </section>
@@ -13,7 +13,7 @@
     <div class="section-head"><span class="eyebrow">Architecture</span><h2>Proposed architecture</h2><p>Documents come in through an API, are stored unchanged, then are processed by event-driven functions. Extraction and language-model reasoning feed a deterministic rules step, and its results are stored for review.</p></div>
     <div class="arch">
       <svg viewBox="0 0 1040 430" role="img" aria-labelledby="arch-t arch-d">
-        <title id="arch-t">SiftLading proposed AWS architecture</title>
+        <title id="arch-t">Siftlanding proposed AWS architecture</title>
         <desc id="arch-d">Customer TMS or ERP sends documents to Amazon API Gateway, which triggers AWS Lambda to store raw files in Amazon S3. An S3 event triggers Lambda preprocessing, which calls Amazon Textract for extraction. Extracted fields are written to Amazon DynamoDB. A rules Lambda reads contract rules and shipment records and calculates variances. Amazon Bedrock is used to propose contract rules, match charge descriptions and draft explanations. Dispute packets are written back to S3, and webhook notifications go back to the customer.</desc>
         <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6b65"/></marker></defs>
         <rect x="0" y="0" width="1040" height="430" rx="14" fill="#fffdf8"/>
@@ -89,6 +89,6 @@
       <div class="card"><h3>Models read, code calculates</h3><p>Language models handle unstructured text. Every dollar amount comes from deterministic, testable code using confirmed rules.</p></div>
       <div class="card"><h3>Evidence is immutable</h3><p>Source documents are stored as received. Extractions, rules and decisions reference them; they never overwrite them.</p></div>
     </div>
-    <p class="muted" style="margin-top:28px;font-size:.92rem">Amazon Web Services, AWS and the service names above are trademarks of Amazon.com, Inc. or its affiliates. SiftLading is not affiliated with or endorsed by AWS.</p>
+    <p class="muted" style="margin-top:28px;font-size:.92rem">Amazon Web Services, AWS and the service names above are trademarks of Amazon.com, Inc. or its affiliates. Siftlanding is not affiliated with or endorsed by AWS.</p>
   </div>
 </section>

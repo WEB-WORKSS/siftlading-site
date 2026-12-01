@@ -1,6 +1,6 @@
-# SiftLading website
+# Siftlanding website
 
-Public marketing site, interactive demo at `/demo`, legal pages and contact form for SiftLading. It has no dependencies and needs Node 20 or later.
+Public marketing site, interactive demo at `/demo`, legal pages and contact form for Siftlanding. It has no dependencies and needs Node 20 or later.
 
 ```
 node build.mjs     # writes dist/
@@ -8,7 +8,7 @@ node server.mjs    # local preview at http://localhost:4173 (also handles POST /
 ```
 
 ## Structure
-- `site.config.json`: name, domain, email, stage, team and contact endpoint. Set these values once and they flow to every page, the footer, the legal pages and the metadata.
+- `site.config.json`: name, domain, email, linkedin, stage, team and contact endpoint. Set these values once and they flow to every page, the footer, the legal pages and the metadata.
 - `src/pages/*.html`: page content. The first line holds the page's route, title and description.
 - `src/assets/`: CSS, JS (`site.js` for shared behaviour, `demo.js` for the demo), logo and favicon.
 - `aws/contact-handler/`: a Lambda handler for the contact form (API Gateway → Lambda → DynamoDB). It is not deployed.

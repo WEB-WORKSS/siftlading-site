@@ -1,4 +1,4 @@
-/* SiftLading — "freight paperwork" design system.
+/* Siftlanding — "freight paperwork" design system.
    Paper + ink neutrals, a deep yard-green brand colour, and a signal orange reserved for flagged charges. */
 :root {
   --paper: #f5f2ea;
@@ -87,9 +87,13 @@ p { margin: 0 0 1em; }
 .nav-list a[aria-current="page"] { color: var(--ink); background: var(--paper-2); }
 .nav-demo a { color: var(--teal); font-weight: 600; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px rgba(217, 83, 30, .18); }
-.nav-cta-mobile { display: none; }
+.nav-cta-mobile, .nav-social-mobile { display: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .header-cta { white-space: nowrap; }
+.social-icon { width: 15px; height: 15px; flex: none; }
+.header-social { display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); text-decoration: none; font: 600 .88rem/1 var(--font-body); white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
+.header-social .social-icon { color: #0a66c2; }
+.header-social:hover { border-color: var(--teal); color: var(--teal); background: #fff; }
 .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; cursor: pointer; align-items: center; justify-content: center; }
 .menu-bars, .menu-bars::before, .menu-bars::after { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; transition: transform .2s var(--ease), opacity .2s; }
 .menu-bars::before, .menu-bars::after { content: ""; position: absolute; left: 0; }
@@ -106,8 +110,14 @@ p { margin: 0 0 1em; }
   .nav-list { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 2px; padding: 12px var(--gutter) 24px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); max-height: calc(100vh - 72px); overflow: auto; }
   .nav-list.is-open { display: flex; }
   .nav-list a { padding: 12px; font-size: 1.05rem; }
+  .nav-social-mobile { display: block; }
+  .nav-social-mobile .social-icon { color: #0a66c2; }
   .nav-cta-mobile { display: block; margin-top: 10px; }
   .nav-cta-mobile .btn { width: 100%; justify-content: center; color: #fff; }
+}
+@media (max-width: 520px) {
+  .header-social span { display: none; }
+  .header-social { padding: 10px; }
 }
 
 /* Buttons, pills, tags */
@@ -400,6 +410,7 @@ p { margin: 0 0 1em; }
 /* About */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .facts div { background: var(--card); padding: 22px; }
+.facts .fact-wide { grid-column: 1 / -1; }
 .facts dt { font: 600 .7rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .facts dd { margin: 0; font: 700 1.1rem/1.3 var(--font-display); }
 @media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } }
@@ -444,8 +455,17 @@ p { margin: 0 0 1em; }
 .site-footer .logo-word span { color: #8fd0b9; }
 .site-footer .logo-mark rect { fill: #24342e; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+.btn .social-icon { color: #0a66c2; }
+.inline-social { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; vertical-align: bottom; }
+.inline-social .social-icon { color: #0a66c2; }
+.social-callout { margin-top: 24px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); display: grid; gap: 10px; justify-items: start; }
+.social-callout p { margin: 0; font-size: .92rem; color: var(--ink-2); }
 .footer-brand p { margin-top: 16px; max-width: 340px; font-size: .94rem; }
 .footer-status .pill { background: #1d2c27; border-color: #2c3d37; color: #cfd9d4; }
+.footer-social { margin-top: 14px; }
+.social-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #1d2c27; border: 1px solid #2c3d37; color: #fff !important; font: 500 .84rem/1.2 var(--font-mono); text-decoration: none !important; transition: border-color .15s, background .15s; }
+.social-pill .social-icon { color: #8fd0b9; }
+.social-pill:hover { border-color: #8fd0b9; background: #243731; text-decoration: none !important; }
 .site-footer h2 { font: 600 .74rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .site-footer a { color: #b9c6c0; text-decoration: none; font-size: .95rem; }

@@ -1,15 +1,16 @@
 {
-  "name": "SiftLading",
+  "name": "Siftlanding",
   "legalName": "",
   "domain": "siftlanding.xyz",
-  "email": "",
+  "email": "ibrahim@siftlanding.xyz",
+  "linkedin": "https://www.linkedin.com/company/siftlanding",
   "foundingYear": 2026,
   "tagline": "Automated freight invoice auditing and accessorial dispute recovery for modern supply chains.",
-  "description": "SiftLading is building a freight audit platform that checks carrier detention, lumper and fuel surcharge charges against Bills of Lading, gate logs and contracted rates before invoices are paid, and drafts dispute packets for charges that don't hold up.",
+  "description": "Siftlanding is building a freight audit platform that checks carrier detention, lumper and fuel surcharge charges against Bills of Lading, gate logs and contracted rates before invoices are paid, and drafts dispute packets for charges that don't hold up.",
   "stage": "In development · Accepting pilot partners",
   "contactEndpoint": "/api/contact",
   "team": [
-    { "name": "Ibrahim Adebowale Hamzat", "title": "CEO & Founder", "linkedin": "", "photo": "" }
+    { "name": "Ibrahim Adebowale Hamzat", "title": "CEO & Founder", "email": "ibrahim@siftlanding.xyz", "linkedin": "", "photo": "" }
   ],
-  "_notes": "Fill domain (e.g. siftlading.com, no protocol) and email (must be on that domain) before publishing; the build then adds canonical URLs, sitemap.xml and the email in the footer, contact page and legal pages. Add founders to team as {\"name\",\"title\",\"linkedin\",\"photo\"} to render /about#team."
+  "_notes": "Fill domain (e.g. siftlanding.xyz, no protocol) and email (must be on that domain) before publishing; the build then adds canonical URLs, sitemap.xml and the email in the footer, contact page and legal pages. Add founders to team as {\"name\",\"title\",\"linkedin\",\"photo\"} to render /about#team."
 }

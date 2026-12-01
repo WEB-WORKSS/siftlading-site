@@ -1,4 +1,4 @@
-// Static site builder for the SiftLading website. No dependencies: `node build.mjs`.
+// Static site builder for the Siftlanding website. No dependencies: `node build.mjs`.
 // Reads src/pages/*.html (each starts with a <!--meta {...}--> JSON line), wraps them in the
 // shared layout, and writes dist/<route>/index.html plus 404.html, robots.txt and sitemap.xml.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, cpSync, existsSync } from 'node:fs';
@@ -24,11 +24,18 @@ const NAV = [
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const mark = `<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="var(--ink)"/><path d="M8 9.5h16" stroke="var(--paper)" stroke-width="2.2" stroke-linecap="round"/><path d="M8 16h8.5" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/><circle cx="22.5" cy="16" r="2.4" fill="var(--signal)"/><path d="M8 22.5h12" stroke="var(--paper)" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></svg>`;
-const logo = `<a class="logo" href="/" aria-label="${esc(cfg.name)} home">${mark}<span class="logo-word">Sift<span>Lading</span></span></a>`;
+const linkedinIcon = `<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`;
+const logo = `<a class="logo" href="/" aria-label="${esc(cfg.name)} home">${mark}<span class="logo-word">Sift<span>landing</span></span></a>`;
 
 function header(active) {
   const links = NAV.map(([k, label, href]) =>
     `<li><a href="${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
+  const linkedinHeader = cfg.linkedin
+    ? `<a class="header-social" href="${esc(cfg.linkedin)}" target="_blank" rel="noopener" aria-label="${esc(cfg.name)} on LinkedIn" title="${esc(cfg.linkedin)}">${linkedinIcon}<span>LinkedIn</span></a>`
+    : '';
+  const linkedinMobile = cfg.linkedin
+    ? `<li class="nav-social-mobile"><a href="${esc(cfg.linkedin)}" target="_blank" rel="noopener">${linkedinIcon}<span>Follow ${esc(cfg.name)} on LinkedIn ↗</span></a></li>`
+    : '';
   return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="container header-inner">
@@ -36,10 +43,12 @@ function header(active) {
     <nav class="primary-nav" aria-label="Primary">
       <ul id="nav-list" class="nav-list" data-nav>${links}
         <li class="nav-demo"><a href="/demo/"${active === 'demo' ? ' aria-current="page"' : ''}><span class="live-dot" aria-hidden="true"></span>Live demo</a></li>
+        ${linkedinMobile}
         <li class="nav-cta-mobile"><a class="btn btn-primary" href="/contact/">Request pilot access</a></li>
       </ul>
     </nav>
     <div class="header-actions">
+      ${linkedinHeader}
       <a class="btn btn-primary btn-sm header-cta" href="/contact/">Request pilot access</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-menu-toggle>
         <span class="sr-only">Open menu</span><span class="menu-bars" aria-hidden="true"></span>
@@ -53,12 +62,14 @@ function footer() {
   const contactLine = cfg.email
     ? `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>`
     : `<a href="/contact/">Contact form</a>`;
+  const linkedinPath = cfg.linkedin ? cfg.linkedin.replace(/^https?:\/\/(www\.)?/, '') : '';
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       ${logo}
       <p>${esc(cfg.tagline)}</p>
       <p class="footer-status"><span class="pill pill-dev">${esc(cfg.stage)}</span></p>
+      ${cfg.linkedin ? `<p class="footer-social"><a class="social-pill" href="${esc(cfg.linkedin)}" target="_blank" rel="noopener">${linkedinIcon}<span>${esc(linkedinPath)}</span><span aria-hidden="true">↗</span></a></p>` : ''}
     </div>
     <nav aria-label="Product">
       <h2>Product</h2>
@@ -70,12 +81,12 @@ function footer() {
     </nav>
     <nav aria-label="Contact and legal">
       <h2>Contact</h2>
-      <ul><li>${contactLine}</li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li></ul>
+      <ul><li>${contactLine}</li>${cfg.linkedin ? `<li><a href="${esc(cfg.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></li>` : ''}<li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li></ul>
     </nav>
   </div>
   <div class="container footer-base">
     <p>&copy; ${cfg.foundingYear} ${esc(cfg.legalName || cfg.name)}. Privately held &middot; Founded ${cfg.foundingYear}.</p>
-    <p>Product screens on this site use sample data. SiftLading is not affiliated with or endorsed by Amazon Web Services.</p>
+    <p>Product screens on this site use sample data. ${esc(cfg.name)} is not affiliated with or endorsed by Amazon Web Services.</p>
   </div>
 </footer>`;
 }
@@ -90,9 +101,10 @@ function jsonLd() {
     slogan: cfg.tagline,
   };
   if (cfg.legalName) org.legalName = cfg.legalName;
-  if (cfg.team.length) org.founder = cfg.team.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, ...(p.linkedin ? { sameAs: p.linkedin } : {}) }));
+  if (cfg.team.length) org.founder = cfg.team.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.title, ...(p.email ? { email: p.email } : {}), ...(p.linkedin ? { sameAs: p.linkedin } : {}) }));
   if (siteUrl) { org.url = siteUrl + '/'; org.logo = siteUrl + '/assets/img/logo.svg'; }
   if (cfg.email) org.email = cfg.email;
+  if (cfg.linkedin) org.sameAs = [cfg.linkedin];
   return `<script type="application/ld+json">${JSON.stringify(org)}</script>`;
 }
 
@@ -104,7 +116,9 @@ function teamCards() {
       <h3 class="leader-name">${esc(p.name)}</h3>
       <p class="leader-bio">${esc(firstName(p))} founded ${esc(cfg.name)} in ${cfg.foundingYear} and leads the company${/ceo|chief executive/i.test(p.title) ? ' as Chief Executive Officer' : ''}.</p>
       <div class="btn-row">
-        ${p.linkedin ? `<a class="btn btn-ghost btn-sm" href="${esc(p.linkedin)}" rel="noopener">LinkedIn profile ↗</a>` : ''}
+        ${p.email ? `<a class="btn btn-ghost btn-sm" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}
+        ${p.linkedin ? `<a class="btn btn-ghost btn-sm" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn profile ↗</a>` : ''}
+        ${cfg.linkedin ? `<a class="btn btn-ghost btn-sm" href="${esc(cfg.linkedin)}" target="_blank" rel="noopener">${linkedinIcon} ${esc(cfg.name)} on LinkedIn ↗</a>` : ''}
         <a class="btn btn-primary btn-sm" href="/contact/">Contact ${esc(cfg.name)}</a>
       </div>
     </div>
@@ -122,18 +136,20 @@ function portrait(p) {
 function founderStrip() {
   return cfg.team.map((p) => `<a class="founder-strip" href="/about/#team">
       <span class="founder-mini" aria-hidden="true">${p.photo ? `<img src="${esc(p.photo)}" alt="" width="56" height="56">` : esc(initials(p))}</span>
-      <span class="founder-text"><span class="founder-role">${esc(p.title)}</span><strong>${esc(p.name)}</strong></span>
+      <span class="founder-text"><span class="founder-role">${esc(p.title)}${p.email ? ` · ${esc(p.email)}` : ''}</span><strong>${esc(p.name)}</strong></span>
       <span class="founder-go" aria-hidden="true">→</span>
     </a>`).join('');
 }
 
 function applyTokens(html) {
-  const flags = { email: !!cfg.email, noemail: !cfg.email, domain: !!siteUrl, team: cfg.team.length > 0, legal: !!cfg.legalName };
+  const flags = { email: !!cfg.email, noemail: !cfg.email, domain: !!siteUrl, team: cfg.team.length > 0, legal: !!cfg.legalName, linkedin: !!cfg.linkedin };
   html = html.replace(/<!--if:(\w+)-->([\s\S]*?)<!--\/if:\1-->/g, (_, k, body) => (flags[k] ? body : ''));
   return html
     .replaceAll('{{name}}', esc(cfg.name))
     .replaceAll('{{entity}}', esc(cfg.legalName || cfg.name))
     .replaceAll('{{email}}', esc(cfg.email))
+    .replaceAll('{{linkedin}}', esc(cfg.linkedin || ''))
+    .replaceAll('{{linkedin_icon}}', linkedinIcon)
     .replaceAll('{{site_url}}', siteUrl)
     .replaceAll('{{year}}', String(cfg.foundingYear))
     .replaceAll('{{stage}}', esc(cfg.stage))

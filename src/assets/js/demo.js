@@ -1,4 +1,4 @@
-// SiftLading interactive demo. Runs entirely in the browser on fictional sample data.
+// Siftlanding interactive demo. Runs entirely in the browser on fictional sample data.
 // Nothing here calls an API, an AI model or AWS. Explanations are scripted for the demo.
 (function () {
   'use strict';
@@ -234,7 +234,7 @@
       '</tbody></table>' +
       '<h3>Justification (draft for approver to edit)</h3><p>' + esc(r.explain[0][1]) + ' We ask that the invoice be corrected to ' + money(t.payable) + '. The supporting documents are attached.</p>' +
       '<h3>Attached evidence</h3><ul class="pk-docs">' + Object.keys(docs).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '<li>' + esc(c.ref) + ' (relevant sections)</li></ul>' +
-      '<footer class="pk-foot">Prepared in the SiftLading demo by Demo Approver. Fictional sample data; not a real dispute.</footer></article></div>';
+      '<footer class="pk-foot">Prepared in the Siftlanding demo by Demo Approver. Fictional sample data; not a real dispute.</footer></article></div>';
   }
 
   function leakage() {
@@ -263,7 +263,7 @@
     else if (state.view === 'packet') body = packet(r);
     else body = '<div class="demo-grid">' + queue() + detail(r) + explain(r) + '</div>';
     app.innerHTML = topbar() + body;
-    document.title = (state.view === 'leakage' ? 'Leakage preview' : r.id + (state.view === 'packet' ? ' dispute packet' : '')) + ' · Live demo · SiftLading';
+    document.title = (state.view === 'leakage' ? 'Leakage preview' : r.id + (state.view === 'packet' ? ' dispute packet' : '')) + ' · Live demo · Siftlanding';
     if (focusSel) { var el = app.querySelector(focusSel); if (el) el.focus(); }
   }
 

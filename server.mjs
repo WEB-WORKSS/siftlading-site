@@ -52,4 +52,4 @@ createServer(async (req, res) => {
     return;
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' }).end(await readFile(file));
-}).listen(PORT, () => console.log(`SiftLading preview on http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Siftlanding preview on http://localhost:${PORT}`));

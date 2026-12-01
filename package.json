@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SiftLading public website and in-browser demo",
+  "description": "Siftlanding public website and in-browser demo",
   "scripts": {
     "build": "node build.mjs",
     "start": "node build.mjs && node server.mjs",
